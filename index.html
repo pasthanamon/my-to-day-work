@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🍎 My To Day Work</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff7f3;
+  color: #59453f;
+  padding: 20px;
+}
+
+.container {
+  max-width: 550px;
+  margin: auto;
+}
+
+header {
+  background: linear-gradient(135deg,#ffe0d7,#ffeede);
+  padding: 28px;
+  border-radius: 25px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  color: #b76c61;
+  font-size: 28px;
+}
+
+header p { color: #94766e; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.stat {
+  background: white;
+  padding: 15px 5px;
+  border-radius: 17px;
+  text-align: center;
+  box-shadow: 0 3px 10px #f2e4dd;
+}
+
+.stat .emoji { font-size: 26px; }
+
+.stat h2 {
+  color: #bc796d;
+  margin: 5px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #f0e3dc;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #f0d8d0;
+  border-radius: 12px;
+  margin: 7px 0;
+  font-size: 15px;
+  background: #fffaf8;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.add {
+  width: 100%;
+  background: #e9a99d;
+  color: white;
+  margin-top: 10px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.tabs button {
+  flex: 1;
+  background: #fff0eb;
+  color: #966c61;
+}
+
+.tabs button.active {
+  background: #e9a99d;
+  color: white;
+}
+
+.task {
+  background: #fff7f3;
+  border: 1px solid #f4e5df;
+  border-radius: 15px;
+  padding: 14px;
+  margin: 10px 0;
+}
+
+.task.done { opacity: .65; }
+
+.task.done strong {
+  text-decoration: line-through;
+}
+
+.task small {
+  display: block;
+  margin-top: 7px;
+  color: #987c72;
+}
+
+.delete {
+  background: #f3d5d1;
+  color: #a65f59;
+  margin-top: 10px;
+}
+
+.task label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.task input[type=checkbox] {
+  width: auto;
+  margin: 0;
+}
+
+footer {
+  text-align: center;
+  color: #bd8c81;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>🍎 My To Day Work</h1>
+  <p>จัดการทุกวันให้ง่ายขึ้น ♡</p>
+  <div>🌷 🧸 🍓 ✨</div>
+</header>
+
+<div class="stats">
+  <div class="stat">
+    <div class="emoji">📝</div>
+    <h2 id="total">0</h2>
+    <small>งานทั้งหมด</small>
+  </div>
+  <div class="stat">
+    <div class="emoji">⏰</div>
+    <h2 id="pending">0</h2>
+    <small>งานค้าง</small>
+  </div>
+  <div class="stat">
+    <div class="emoji">🌸</div>
+    <h2 id="completed">0</h2>
+    <small>เสร็จแล้ว</small>
+  </div>
+</div>
+
+<div class="card">
+  <h3>🧸 เพิ่มงานใหม่</h3>
+
+  <input id="taskName"
+    placeholder="เขียนสิ่งที่ต้องทำ...">
+
+  <input id="taskDate" type="date">
+
+  <select id="priority">
+    <option value="สูง">🔴 สำคัญมาก</option>
+    <option value="ปานกลาง">🟡 สำคัญปานกลาง</option>
+    <option value="ต่ำ">🟢 สำคัญน้อย</option>
+  </select>
+
+  <button class="add" onclick="addTask()">
+    🍎 เพิ่มรายการงาน
+  </button>
+</div>
+
+<div class="card">
+  <h3>📋 รายการงานของฉัน</h3>
+
+  <div class="tabs">
+    <button class="active"
+      onclick="changeTab('all',this)">ทั้งหมด</button>
+    <button onclick="changeTab('pending',this)">
+      งานค้าง
+    </button>
+    <button onclick="changeTab('done',this)">
+      เสร็จแล้ว
+    </button>
+  </div>
+
+  <div id="taskList"></div>
+</div>
+
+<footer>
+  Made with 🍎 and love ♡
+</footer>
+
+</div>
+
+<script>
+let tasks = JSON.parse(
+  localStorage.getItem("myTasks") || "[]"
+);
+
+let currentTab = "all";
+
+function saveTasks() {
+  localStorage.setItem(
+    "myTasks",
+    JSON.stringify(tasks)
+  );
+}
+
+function addTask() {
+  const name = document
+    .getElementById("taskName").value.trim();
+
+  const date = document
+    .getElementById("taskDate").value;
+
+  const priority = document
+    .getElementById("priority").value;
+
+  if (!name) {
+    alert("🍎 กรุณาใส่ชื่องานก่อนนะ");
+    return;
+  }
+
+  tasks.push({
+    id: Date.now(),
+    name,
+    date,
+    priority,
+    done: false
+  });
+
+  document.getElementById("taskName").value = "";
+  document.getElementById("taskDate").value = "";
+
+  saveTasks();
+  renderTasks();
+}
+
+function toggleTask(id) {
+  tasks = tasks.map(task =>
+    task.id === id
+      ? {...task, done: !task.done}
+      : task
+  );
+
+  saveTasks();
+  renderTasks();
+}
+
+function deleteTask(id) {
+  if (!confirm("ต้องการลบงานนี้ไหม?")) return;
+
+  tasks = tasks.filter(task => task.id !== id);
+
+  saveTasks();
+  renderTasks();
+}
+
+function changeTab(tab, button) {
+  currentTab = tab;
+
+  document.querySelectorAll(".tabs button")
+    .forEach(b => b.classList.remove("active"));
+
+  button.classList.add("active");
+  renderTasks();
+}
+
+function renderTasks() {
+  const list = document.getElementById("taskList");
+  list.innerHTML = "";
+
+  const filtered = tasks.filter(task => {
+    if (currentTab === "pending") return !task.done;
+    if (currentTab === "done") return task.done;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML =
+      "<p style='text-align:center;color:#bd9489'>🌷 ยังไม่มีรายการงาน</p>";
+  }
+
+  filtered.forEach(task => {
+    const div = document.createElement("div");
+    div.className = "task" + (task.done ? " done" : "");
+
+    const title = document.createElement("strong");
+    title.textContent = "🍎 " + task.name;
+
+    const detail = document.createElement("small");
+    detail.textContent =
+      "📅 กำหนดส่ง: " + (task.date || "ไม่ระบุ") +
+      " | ความสำคัญ: " + task.priority;
+
+    const label = document.createElement("label");
+    const check = document.createElement("input");
+
+    check.type = "checkbox";
+    check.checked = task.done;
+    check.addEventListener("change", () =>
+      toggleTask(task.id)
+    );
+
+    label.append(check);
+    label.append(" 🌸 ทำเสร็จแล้ว");
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "🗑️ ลบงาน";
+    del.onclick = () => deleteTask(task.id);
+
+    div.append(title, detail, label, del);
+    list.appendChild(div);
+  });
+
+  document.getElementById("total").textContent =
+    tasks.length;
+
+  document.getElementById("pending").textContent =
+    tasks.filter(t => !t.done).length;
+
+  document.getElementById("completed").textContent =
+    tasks.filter(t => t.done).length;
+}
+
+renderTasks();
+</script>
+
+</body>
+</html>
