@@ -361,3 +361,49 @@ renderTasks();
 
 </body>
 </html>
+
+body {
+  background: linear-gradient(
+    -45deg,
+    #fff0f3,
+    #ffe4dc,
+    #fff5e8,
+    #fce4ec
+  );
+  background-size: 400% 400%;
+  animation: dreamyBackground 12s ease infinite;
+}
+
+@keyframes dreamyBackground {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.floating {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  animation: floatAround 5s ease-in-out infinite;
+  font-size: 30px;
+  opacity: 0.55;
+}
+
+@keyframes floatAround {
+  0%, 100% {
+    transform: translateY(0) rotate(-10deg);
+  }
+  50% {
+    transform: translateY(-25px) rotate(10deg);
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+<div class="floating" style="top:15%;left:5%">🍒</div>
+<div class="floating" style="top:40%;right:5%;animation-delay:1s">✨</div>
+<div class="floating" style="top:70%;left:8%;animation-delay:2s">🍓</div>
+<div class="floating" style="top:85%;right:10%;animation-delay:3s">🌷</div>
