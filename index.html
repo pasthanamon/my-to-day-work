@@ -7,31 +7,52 @@
 <title>🍎 My To Day Work</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   padding: 20px;
   font-family: Arial, sans-serif;
   color: #59453f;
-  background: linear-gradient(
-    -45deg,
-    #fff0f3,
-    #ffe4dc,
-    #fff5e8,
-    #fce4ec
-  );
-  background-size: 400% 400%;
-  animation: dreamyBackground 12s ease infinite;
   min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 20%, #ffcbd8 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 70%, #ffd8c9 0%, transparent 45%),
+    linear-gradient(-45deg,#fff0f3,#ffe0e8,#fff5e8,#f8d5e4);
+  background-size: 180% 180%;
+  animation: dreamyBackground 5s ease-in-out infinite alternate;
+  position: relative;
+  isolation: isolate;
 }
 
 @keyframes dreamyBackground {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 80%; }
+  100% { background-position: 0% 100%; }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .45;
+  background: repeating-radial-gradient(
+    ellipse at center,
+    transparent 0px,
+    transparent 35px,
+    #ffffff55 37px,
+    transparent 42px,
+    transparent 85px
+  );
+  animation: watermarkFlow 9s linear infinite;
+}
+
+@keyframes watermarkFlow {
+  0% { transform: rotate(0deg) translateX(-4%); }
+  50% { transform: rotate(12deg) translateX(4%); }
+  100% { transform: rotate(0deg) translateX(-4%); }
 }
 
 .floating {
@@ -40,16 +61,12 @@ body {
   pointer-events: none;
   animation: floatAround 5s ease-in-out infinite;
   font-size: 30px;
-  opacity: 0.55;
+  opacity: .55;
 }
 
 @keyframes floatAround {
-  0%, 100% {
-    transform: translateY(0) rotate(-10deg);
-  }
-  50% {
-    transform: translateY(-25px) rotate(10deg);
-  }
+  0%,100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-25px) rotate(10deg); }
 }
 
 .container {
@@ -68,16 +85,9 @@ header {
   box-shadow: 0 5px 15px #d9aaa955;
 }
 
-h1 {
-  margin: 0 0 10px;
-  color: #bd7b81;
-}
+h1 { margin: 0 0 10px; color: #bd7b81; }
 
-header p {
-  margin: 5px;
-}
-
-.panel {
+.panel, .background-settings {
   background: #ffffffdd;
   padding: 20px;
   border-radius: 20px;
@@ -92,27 +102,12 @@ input, select, button {
   border: 1px solid #eed1d1;
 }
 
-input, select {
-  background: white;
-  color: #59453f;
-}
+input, select { background: white; color: #59453f; }
 
-#taskInput {
-  width: 100%;
-  margin-bottom: 10px;
-}
+#taskInput { width: 100%; margin-bottom: 10px; }
 
-.form-row {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.form-row input,
-.form-row select {
-  min-width: 0;
-  flex: 1;
-}
+.form-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.form-row input, .form-row select { min-width: 0; flex: 1; }
 
 button {
   background: #eebbc3;
@@ -147,15 +142,8 @@ button {
   flex-wrap: wrap;
 }
 
-.filters button {
-  flex: 1;
-  background: #f8e6e8;
-}
-
-.filters button.active {
-  background: #d995a3;
-  color: white;
-}
+.filters button { flex: 1; background: #f8e6e8; }
+.filters button.active { background: #d995a3; color: white; }
 
 .task {
   background: #fff9f8;
@@ -170,39 +158,31 @@ button {
 
 .task.done .task-name {
   text-decoration: line-through;
-  opacity: 0.5;
+  opacity: .5;
 }
 
-.task-info {
-  flex: 1;
-  min-width: 0;
+.task-info { flex: 1; min-width: 0; }
+.task-name { overflow-wrap: anywhere; font-weight: bold; }
+.task small { display: block; margin-top: 5px; color: #a27f7f; }
+.priority { font-size: 12px; margin-top: 5px; }
+.delete-btn { background: #f5d5d5; padding: 8px 10px; }
+.empty { text-align: center; color: #ad8989; padding: 20px; }
+
+.background-settings input[type="color"] {
+  width: 65px;
+  height: 45px;
+  padding: 3px;
+  cursor: pointer;
 }
 
-.task-name {
-  overflow-wrap: anywhere;
-  font-weight: bold;
+.background-settings input[type="file"] {
+  width: 100%;
+  max-width: 100%;
 }
 
-.task small {
-  display: block;
-  margin-top: 5px;
-  color: #a27f7f;
-}
-
-.priority {
-  font-size: 12px;
-  margin-top: 5px;
-}
-
-.delete-btn {
-  background: #f5d5d5;
-  padding: 8px 10px;
-}
-
-.empty {
-  text-align: center;
-  color: #ad8989;
-  padding: 20px;
+.reset-background {
+  padding: 12px;
+  width: 100%;
 }
 
 footer {
@@ -212,12 +192,8 @@ footer {
 }
 
 @media (max-width: 450px) {
-  body {
-    padding: 12px;
-  }
-  .form-row {
-    flex-wrap: wrap;
-  }
+  body { padding: 12px; }
+  .form-row { flex-wrap: wrap; }
 }
 </style>
 </head>
@@ -237,15 +213,25 @@ footer {
   <div>🌷 🧸 🍓 ✨</div>
 </header>
 
+<div class="background-settings">
+  <h3>🎨 แต่งพื้นหลังของฉัน</h3>
+  <p>เลือกสีพื้นหลัง</p>
+  <input type="color" id="bgColor" value="#fff0f3">
+
+  <p>เลือกรูปจากเครื่อง</p>
+  <input type="file" id="bgImage" accept="image/*">
+
+  <button class="reset-background" onclick="resetBackground()">
+    ♡ คืนค่าพื้นหลังเดิม
+  </button>
+</div>
+
 <div class="panel">
   <h3>📝 เพิ่มงานใหม่</h3>
-
-  <input id="taskInput" type="text"
-    placeholder="วันนี้มีอะไรต้องทำบ้าง?">
+  <input id="taskInput" type="text" placeholder="วันนี้มีอะไรต้องทำบ้าง?">
 
   <div class="form-row">
     <input id="taskDate" type="date">
-
     <select id="taskPriority">
       <option value="ทั่วไป">ทั่วไป</option>
       <option value="สำคัญ">สำคัญ</option>
@@ -253,9 +239,7 @@ footer {
     </select>
   </div>
 
-  <button class="add-btn" onclick="addTask()">
-    + เพิ่มงาน
-  </button>
+  <button class="add-btn" onclick="addTask()">+ เพิ่มงาน</button>
 </div>
 
 <div class="panel stats">
@@ -276,17 +260,11 @@ footer {
   <div id="taskList"></div>
 </div>
 
-<footer>
-  Made with love ♡ My To Day Work 🍓
-</footer>
-
+<footer>Made with love ♡ My To Day Work 🍓</footer>
 </div>
 
 <script>
-let tasks = JSON.parse(
-  localStorage.getItem("myTodayTasks") || "[]"
-);
-
+let tasks = JSON.parse(localStorage.getItem("myTodayTasks") || "[]");
 let currentFilter = "all";
 
 function saveTasks() {
@@ -297,7 +275,6 @@ function addTask() {
   const input = document.getElementById("taskInput");
   const date = document.getElementById("taskDate");
   const priority = document.getElementById("taskPriority");
-
   const name = input.value.trim();
 
   if (!name) {
@@ -307,7 +284,7 @@ function addTask() {
 
   tasks.push({
     id: Date.now(),
-    name: name,
+    name,
     date: date.value,
     priority: priority.value,
     done: false
@@ -315,25 +292,20 @@ function addTask() {
 
   input.value = "";
   date.value = "";
-
   saveTasks();
   renderTasks();
 }
 
 function toggleTask(id) {
   tasks = tasks.map(task =>
-    task.id === id
-      ? {...task, done: !task.done}
-      : task
+    task.id === id ? {...task, done: !task.done} : task
   );
-
   saveTasks();
   renderTasks();
 }
 
 function deleteTask(id) {
   if (!confirm("ต้องการลบงานนี้ใช่ไหม?")) return;
-
   tasks = tasks.filter(task => task.id !== id);
   saveTasks();
   renderTasks();
@@ -341,17 +313,14 @@ function deleteTask(id) {
 
 function setFilter(filter, button) {
   currentFilter = filter;
-
   document.querySelectorAll(".filters button")
     .forEach(btn => btn.classList.remove("active"));
-
   button.classList.add("active");
   renderTasks();
 }
 
 function renderTasks() {
   const list = document.getElementById("taskList");
-
   const filtered = tasks.filter(task => {
     if (currentFilter === "pending") return !task.done;
     if (currentFilter === "done") return task.done;
@@ -360,7 +329,7 @@ function renderTasks() {
 
   list.innerHTML = "";
 
-  if (filtered.length === 0) {
+  if (!filtered.length) {
     list.innerHTML = '<div class="empty">ยังไม่มีรายการงาน ♡</div>';
   }
 
@@ -405,6 +374,41 @@ function renderTasks() {
     tasks.filter(t => !t.done).length;
   document.getElementById("completed").textContent =
     tasks.filter(t => t.done).length;
+}
+
+const bgColor = document.getElementById("bgColor");
+const bgImage = document.getElementById("bgImage");
+
+bgColor.addEventListener("input", function() {
+  document.body.style.background = bgColor.value;
+  document.body.style.backgroundImage = "none";
+  document.body.style.animation = "none";
+});
+
+bgImage.addEventListener("change", function() {
+  const file = bgImage.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    document.body.style.backgroundImage = `url("${e.target.result}")`;
+    document.body.style.backgroundSize = "cover";
+    document.body.style.backgroundPosition = "center";
+    document.body.style.backgroundAttachment = "fixed";
+    document.body.style.animation = "none";
+  };
+  reader.readAsDataURL(file);
+});
+
+function resetBackground() {
+  document.body.style.background = "";
+  document.body.style.backgroundImage = "";
+  document.body.style.backgroundSize = "";
+  document.body.style.backgroundPosition = "";
+  document.body.style.backgroundAttachment = "";
+  document.body.style.animation = "";
+  bgColor.value = "#fff0f3";
+  bgImage.value = "";
 }
 
 renderTasks();
